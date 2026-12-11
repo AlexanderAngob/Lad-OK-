@@ -2,7 +2,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Water Intake Tracker</title>
+    <title>Water Intake Tracker (Lad-OK!)</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="finals.css">
 </head>
@@ -15,6 +15,10 @@
         <p>Track your daily water consumption!</p>
 
         <h2>Total Glasses</h2>
+
+        <div class="water-glass">
+    <div class="water-fill" id="waterFill"></div>
+        </div>
 
         <div class="number" id="glasses">0</div>
 
@@ -81,6 +85,14 @@
         }
 
         function updateDisplay() {
+
+            let waterLevel = (glasses / dailyGoal) * 100;
+
+            if (waterLevel > 100) {
+            waterLevel = 100;
+}
+
+            document.getElementById("waterFill").style.height = waterLevel + "%";
 
             document.getElementById("glasses").innerHTML = glasses;
 
