@@ -1,0 +1,12 @@
+body {
+    text-align: center;
+    padding: 30px;
+}
+
+.container {
+    background-color: cadetblue;
+    width: 350px;
+    margin: auto;
+    padding: 25px;
+    border-radius: 15px;
+}

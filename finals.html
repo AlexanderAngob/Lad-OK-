@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Water Intake Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="finals.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Water Intake Tracker</h1>
+        <p>Track your daily water consumption!</p>
+
+        <h2>Total Glasses</h2>
+
+        <div class="number" id="glasses">0</div>
+
+        <h3 id="total">Total: 0 ml</h3>
+
+        <p>Daily Goal: 8 Glasses (2000 ml)</p>
+
+        <div class="progress">
+            <div class="bar" id="bar"></div>
+        </div>
+
+        <p id="message">Keep drinking water!</p>
+
+        <button onclick="addWater()">Add Water +</button>
+
+        <button onclick="removeWater()">Remove Water -</button>
+
+        <br><br>
+
+        <button class="reset" onclick="resetWater()">Reset</button>
+
+    </div>
+
+    <script>
+
+        let glasses = 0;
+        let water = 0;
+
+        const dailyGoal = 8;
+        const waterPerGlass = 250;
+
+        function addWater() {
+
+            glasses++;
+
+            water = glasses * waterPerGlass;
+
+            updateDisplay();
+
+        }
+
+        function removeWater() {
+
+            if (glasses > 0) {
+
+                glasses--;
+
+                water = glasses * waterPerGlass;
+
+            }
+
+            updateDisplay();
+
+        }
+
+        function resetWater() {
+
+            glasses = 0;
+
+            water = 0;
+
+            updateDisplay();
+
+        }
+
+        function updateDisplay() {
+
+            document.getElementById("glasses").innerHTML = glasses;
+
+            document.getElementById("total").innerHTML =
+                "Total: " + water + " ml";
+
+            let percentage = (glasses / dailyGoal) * 100;
+
+            if (percentage > 100) {
+                percentage = 100;
+            }
+
+            document.getElementById("bar").style.width =
+                percentage + "%";
+
+            if (glasses >= dailyGoal) {
+
+                document.getElementById("message").innerHTML =
+                    "Daily goal reached! Great job!";
+
+            } else {
+
+                document.getElementById("message").innerHTML =
+                    "Keep drinking water!";
+
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>
